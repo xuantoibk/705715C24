@@ -255,7 +255,11 @@
   <data name="Notify_ScanRejectedFixedText" xml:space="preserve"><value>Từ chối mã {0}: phần text cố định quanh serial không khớp mã Scan ghi nhận gần nhất</value></data>
   <data name="Notify_ScanRejectedLength" xml:space="preserve"><value>Từ chối mã {0}: dài hơn {1} ký tự — không ghi nhận</value></data>
   <data name="Notify_ScanRejectedNgRetest" xml:space="preserve"><value>Từ chối mã {0}: sản phẩm trước NG — phải quét lại đúng mã {1} để test lại</value></data>
-  <data name="Notify_ScanRejectedPrevNotOk" xml:space="preserve"><value>Từ chối mã {0}: mã {1} chưa có kết quả test OK — chờ máy test xong, hoặc quét lại mã {1} để chạy lại</value></data>
+  <data name="Notify_ScanRejectedPrevNotOk" xml:space="preserve"><value>Từ chối mã {0}: mã {1} chưa có kết quả OK/NG (test bị dừng giữa chừng) — quét lại mã {1} để test lại</value></data>
+  <data name="Notify_ScanRejectedTesting" xml:space="preserve"><value>Từ chối mã {0}: mã {1} đang test — chờ máy test xong rồi quét mã mới</value></data>
+  <data name="Notify_ScanIgnoredTesting" xml:space="preserve"><value>Mã {0} đang test — không gửi lại START. Nếu máy chưa chạy, nhấn START</value></data>
+  <data name="Notify_TestNoResult" xml:space="preserve"><value>Mã {0}: máy báo test xong nhưng chưa có kết quả OK/NG — quét lại mã {0} để test lại</value></data>
+  <data name="Notify_ScanNgRestored" xml:space="preserve"><value>Mã {0} đang NG từ trước khi mở lại app — chỉ nhận quét lại đúng mã {0} để test lại</value></data>
   <data name="Notify_ScanRejectedDuplicate" xml:space="preserve"><value>Từ chối mã {0}: đã có trong kết quả hôm nay</value></data>
   <data name="Notify_ScanRejectedSameAsLast" xml:space="preserve"><value>Từ chối mã {0}: trùng với mã Scan ghi nhận gần nhất</value></data>
   <data name="Notify_ScanPipelineError" xml:space="preserve"><value>Lỗi xử lý mã quét {0}: {1}</value></data>
