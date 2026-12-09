@@ -293,14 +293,13 @@
   <data name="History_From" xml:space="preserve"><value>Từ</value></data>
   <data name="History_To" xml:space="preserve"><value>Đến</value></data>
   <data name="History_AllDay" xml:space="preserve"><value>Cả ngày</value></data>
-  <data name="History_CurrentHour" xml:space="preserve"><value>Giờ hiện tại</value></data>
   <data name="History_Groups" xml:space="preserve"><value>Nhóm lỗi</value></data>
   <data name="History_Group_PlcAlarm" xml:space="preserve"><value>Lỗi máy (PLC)</value></data>
   <data name="History_Group_ScanRejected" xml:space="preserve"><value>Từ chối mã quét</value></data>
   <data name="History_Group_TestAbnormal" xml:space="preserve"><value>Dừng bất thường</value></data>
   <data name="History_Group_Communication" xml:space="preserve"><value>Mất kết nối PLC</value></data>
   <data name="History_Group_FileWrite" xml:space="preserve"><value>Lỗi ghi file</value></data>
-  <data name="History_RetentionNote" xml:space="preserve"><value>Các ngày còn file lịch sử lỗi trên máy (mỗi ngày 1 file error-history-&lt;ngày&gt;.log, tự xóa sau 30 ngày)</value></data>
+  <data name="History_RetentionNote" xml:space="preserve"><value>Chọn khoảng ngày (lịch sử lỗi lưu trong cơ sở dữ liệu 60 ngày; file error-history-&lt;ngày&gt;.log giữ 15 ngày)</value></data>
   <data name="History_Summary" xml:space="preserve"><value>Hiển thị {0} / {1} lỗi — {2} lỗi đang bật</value></data>
   <data name="History_Empty" xml:space="preserve"><value>Không có lỗi nào trong khoảng đã chọn</value></data>
   <data name="History_ColTime" xml:space="preserve"><value>Thời gian</value></data>
@@ -342,4 +341,20 @@
   <data name="Results_NoFiles" xml:space="preserve"><value>Chưa có file CSV kết quả của ngày này trong thư mục: {0}</value></data>
   <data name="Results_Folder" xml:space="preserve"><value>Thư mục CSV: {0}</value></data>
   <data name="Setting_CsvTokenTestTime" xml:space="preserve"><value>Giờ test HH:mm:ss (cột TIME, bắt buộc)</value></data>
+  <data name="Notify_DatabaseWriteFailed" xml:space="preserve"><value>Lỗi ghi cơ sở dữ liệu kết quả: {0}</value></data>
+  <data name="History_ShowAll" xml:space="preserve"><value>Xem tất cả</value></data>
+  <data name="History_ShowAllHint" xml:space="preserve"><value>Bỏ mọi bộ lọc, giữ khoảng ngày đang chọn (giờ về cả ngày)</value></data>
+  <data name="Results_Line" xml:space="preserve"><value>Mã Line</value></data>
+  <data name="Results_AllLines" xml:space="preserve"><value>Tất cả Line</value></data>
+  <data name="Results_LineBlank" xml:space="preserve"><value>(trống)</value></data>
+  <data name="Results_DatabaseError" xml:space="preserve"><value>Lỗi đọc cơ sở dữ liệu kết quả: {0}</value></data>
+  <data name="Results_NoDatabase" xml:space="preserve"><value>Không mở được cơ sở dữ liệu kết quả</value></data>
+  <data name="Results_Importing" xml:space="preserve"><value>Đang chép kết quả cũ từ file CSV vào cơ sở dữ liệu…</value></data>
+  <data name="Results_Exporting" xml:space="preserve"><value>Đang xuất log…</value></data>
+  <data name="Results_ExportTitle" xml:space="preserve"><value>Xuất TẤT CẢ sản phẩm khớp bộ lọc ra file CSV (kể cả khi bảng chỉ hiện 5000 dòng mới nhất)</value></data>
+  <data name="Results_SummaryLimited" xml:space="preserve"><value>Hiển thị {0} dòng mới nhất / {1} sản phẩm — OK {2} · NG {3} (Xuất log lấy đủ)</value></data>
+  <data name="Results_Columns" xml:space="preserve"><value>Cột hiển thị</value></data>
+  <data name="Results_ColumnsHint" xml:space="preserve"><value>Admin chọn cột hiện trong bảng — áp dụng cho mọi người dùng</value></data>
+  <data name="Results_ColumnAlwaysShown" xml:space="preserve"><value>(luôn hiện)</value></data>
+  <data name="Results_ExportVisibleOnly" xml:space="preserve"><value>Xuất log chỉ gồm cột đang hiện</value></data>
 </root>

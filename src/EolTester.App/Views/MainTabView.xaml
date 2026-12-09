@@ -151,9 +151,10 @@
 
         <!-- Kết quả tổng hợp — cùng thanh ghi SIGNAL_NG_DETECTED (D71) với ô "PHÁT HIỆN HÀNG NG" ở footer
              (MainTabViewModel.NgDetected trỏ chung PlcPollingService.NgDetected, tự đồng bộ). 0/null = ẩn ảnh
-             (khung trống), 1 = ok.png, 2 = ng.png. Ảnh phóng to (~190px) theo yêu cầu người dùng. -->
+             (khung trống), 1 = ok.png, 2 = ng.png. Khung 205px, cùng cỡ với máy C25 (người dùng chốt 2026-12-09; trước là
+             190px). Cột giữa còn ~210px chiều cao dưới khung tín hiệu — to hơn sẽ bị cắt. -->
         <TextBlock Text="{loc:Tr Main_ResultHeader}" FontWeight="Bold" FontSize="18" Foreground="#CA8A04" Margin="0,16,0,8"/>
-        <Border Width="190" Height="190" BorderBrush="Red" BorderThickness="2" HorizontalAlignment="Left" Background="White">
+        <Border Width="205" Height="205" BorderBrush="Red" BorderThickness="2" HorizontalAlignment="Left" Background="White">
             <Image Stretch="Uniform" Margin="6">
                 <Image.Style>
                     <Style TargetType="Image">

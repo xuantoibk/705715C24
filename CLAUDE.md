@@ -113,7 +113,8 @@ Khi triển khai từng màn hình tương ứng, cần đối chiếu lại cá
   giữa lõi và app đầu — ĐỌC FILE ĐÓ trước khi sửa bất kỳ tính năng nào tưởng là dùng chung). Repo này chỉ còn
   giữ phần ĐẶC THÙ máy này: `MainTabView`/`MainTabViewModel` (bảng "Kiểm tra khác" — mmtDir/MMT Quay),
   `SettingTabView`/`SettingTabViewModel` (compose `OperationalSettingsViewModel`/`CsvExportSettingsViewModel`
-  dùng chung), `Eol705715C24SpecProfileSeeder`, `App.xaml(.cs)`,
+  dùng chung; từ 2026-12-09 cột phải dưới khung CSV có ô "Mã sản phẩm OK gần nhất" chép từ `MainTabView`, cùng nguồn
+  `ShellViewModel.LastRecordedScan` — người dùng yêu cầu), `Eol705715C24SpecProfileSeeder`, `App.xaml(.cs)`,
   `SingleInstanceWarningWindow`, `Assets/`, `SeedData/`. Trước lần tách này, máy này là 1 bản copy-sửa tay từ
   máy 705/715 đã lệch nhau — nhờ tách lõi, máy này vừa nhận lại các tính năng/bug-fix đã có ở máy kia mà trước
   đây thiếu (SCAN MODE/REV MODE, kiểm tra độ dài mã scan, "Khớp phần text cố định quanh serial", quét nền qua
@@ -260,7 +261,7 @@ Quản lý xác nhận PLC thực tế sẽ làm **Master quản lý nhiều thi
       1. **Check 4 (LUÔN, đầu tiên)**: `trimmed` phải khác `LastScanOk` (mã quét được ≠ mã ghi nhận gần nhất). Trùng → ghi `PARAM_SCAN_DUP_ERROR` (`D104.6`) = **1** + `Notify_ScanRejectedSameAsLast`, dừng.
       2. **Check 1 (LUÔN)**: `BarcodeSerialExtractor.TryExtractSerialNumber` (`EolTester.Core`, unit-test) trích số thứ tự theo `SerialStartIndex`/`SerialEndIndex` (1-based).
       3. **Check 2 (chỉ khi `RequireScanOrder`)**: serial = `_previousSerialNumber + 1` (`_previousSerialNumber` reset `null` mỗi khi chuyển VÀO SCAN MODE + persist qua `runtime-state.json`, xem mục 12b; null → luôn pass).
-      4. **Check 3 (chỉ khi `CheckDuplicateInLog`)**: `IBarcodeScanLogService.IsRecordedTodayAsync` — chưa có trong `scanlog\barcode-<ngày>.log`.
+      4. **Check 3 (chỉ khi `CheckDuplicateInLog`)**: `IBarcodeScanLogService.IsRecordedTodayAsync` — chưa có trong `scanlog\barcode-<ngày>.log` (từ lõi 1.1.0: VÀ chưa có kết quả OK hôm nay trong cơ sở dữ liệu `Database\eoltester-data.db` — app đầu đăng ký bằng `services.AddEolDataStorage()`, xem `EolTester.Platform/CLAUDE.md` mục "Cơ sở dữ liệu SQLite").
       - Toàn bộ pass → commit (`LastScanOk`, xóa buffer) + ghi `PARAM_SCAN_DUP_ERROR` = **0** (về 0 khi TOÀN BỘ pipeline pass; từ lõi 1.0.25 cũng về 0 khi mã bị từ chối vì lý do KHÁC trùng mã — kể cả máy chưa sẵn sàng/sai độ dài — để PLC không hiểu sai lý do; mọi dòng từ chối trong Lịch sử thông báo chữ đỏ) + `PulseCommandAsync("CMD_START", 1000)` + `IsRunning=true`.
       - **Khóa quét theo kết quả test (lõi dùng chung, TRƯỚC Check 4)**: chỉ nhận mã MỚI khi mã trước đã test OK — mã trước NG/chưa có kết quả thì chỉ nhận lại đúng mã đó để test lại; quét lại đúng mã đang test thì bỏ qua, không gửi lại CMD_START. Từ lõi 1.0.21 kết quả **chốt lúc cạnh lên `SIGNAL_CSV_WRITE` (D70.4)** bằng `SIGNAL_NG_DETECTED` (D71) đọc cùng vòng (1 = OK, 2 = NG, khác = chưa có kết quả); pha lưu `runtime-state.json`, mở lại app chỉ giữ khóa NG (báo đỏ). Luật đầy đủ: `EolTester.Core.ScanResultGate` + mục 0c `705715_C25/CLAUDE.md`. **PLC C24 phải bật D70.4 sau MỖI lần test và D71 phải đang giữ 1/2 đúng lúc đó** — nếu không, mọi sản phẩm sẽ rơi vào "chưa có kết quả".
       - **Mã bị từ chối (bất kỳ lý do nào ở trên) → ô "Mã Scan quét được" chữ + viền đỏ + 1 dòng báo lỗi CỐ ĐỊNH chữ đỏ ngay dưới 2 ô mã** (lõi 1.0.21, `ShellViewModel.ScanRejectMessage`/`ScanBarcodeRejected`, `MainWindow.xaml` dùng chung) — giữ tới khi ô quét đổi khác mã đó. Chi tiết: `705715_C25/CLAUDE.md` mục kiểm tra độ dài mã quét.

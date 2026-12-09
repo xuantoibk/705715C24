@@ -293,14 +293,13 @@
   <data name="History_From" xml:space="preserve"><value>From</value></data>
   <data name="History_To" xml:space="preserve"><value>To</value></data>
   <data name="History_AllDay" xml:space="preserve"><value>All day</value></data>
-  <data name="History_CurrentHour" xml:space="preserve"><value>Current hour</value></data>
   <data name="History_Groups" xml:space="preserve"><value>Error groups</value></data>
   <data name="History_Group_PlcAlarm" xml:space="preserve"><value>Machine alarm (PLC)</value></data>
   <data name="History_Group_ScanRejected" xml:space="preserve"><value>Scan rejected</value></data>
   <data name="History_Group_TestAbnormal" xml:space="preserve"><value>Abnormal stop</value></data>
   <data name="History_Group_Communication" xml:space="preserve"><value>PLC connection lost</value></data>
   <data name="History_Group_FileWrite" xml:space="preserve"><value>File write error</value></data>
-  <data name="History_RetentionNote" xml:space="preserve"><value>Days that still have an error-history file on this PC (one error-history-&lt;date&gt;.log per day, deleted after 30 days)</value></data>
+  <data name="History_RetentionNote" xml:space="preserve"><value>Choose a date range (error history kept 60 days in the database; error-history-&lt;date&gt;.log files kept 15 days)</value></data>
   <data name="History_Summary" xml:space="preserve"><value>Showing {0} of {1} errors — {2} active</value></data>
   <data name="History_Empty" xml:space="preserve"><value>No errors in the selected range</value></data>
   <data name="History_ColTime" xml:space="preserve"><value>Time</value></data>
@@ -342,4 +341,20 @@
   <data name="Results_NoFiles" xml:space="preserve"><value>No result CSV for this day in folder: {0}</value></data>
   <data name="Results_Folder" xml:space="preserve"><value>CSV folder: {0}</value></data>
   <data name="Setting_CsvTokenTestTime" xml:space="preserve"><value>Test time HH:mm:ss (TIME column, mandatory)</value></data>
+  <data name="Notify_DatabaseWriteFailed" xml:space="preserve"><value>Failed to write result database: {0}</value></data>
+  <data name="History_ShowAll" xml:space="preserve"><value>Show all</value></data>
+  <data name="History_ShowAllHint" xml:space="preserve"><value>Clear all filters, keep the selected dates (whole days)</value></data>
+  <data name="Results_Line" xml:space="preserve"><value>Line</value></data>
+  <data name="Results_AllLines" xml:space="preserve"><value>All lines</value></data>
+  <data name="Results_LineBlank" xml:space="preserve"><value>(blank)</value></data>
+  <data name="Results_DatabaseError" xml:space="preserve"><value>Failed to read result database: {0}</value></data>
+  <data name="Results_NoDatabase" xml:space="preserve"><value>Result database is not available</value></data>
+  <data name="Results_Importing" xml:space="preserve"><value>Copying old results from CSV files into the database…</value></data>
+  <data name="Results_Exporting" xml:space="preserve"><value>Exporting…</value></data>
+  <data name="Results_ExportTitle" xml:space="preserve"><value>Export ALL products matching the filter to a CSV file (even when the table shows only the latest 5000 rows)</value></data>
+  <data name="Results_SummaryLimited" xml:space="preserve"><value>Showing latest {0} of {1} products — OK {2} · NG {3} (Export log gets all)</value></data>
+  <data name="Results_Columns" xml:space="preserve"><value>Columns</value></data>
+  <data name="Results_ColumnsHint" xml:space="preserve"><value>Admin chooses the table columns — applies to all users</value></data>
+  <data name="Results_ColumnAlwaysShown" xml:space="preserve"><value>(always shown)</value></data>
+  <data name="Results_ExportVisibleOnly" xml:space="preserve"><value>Export log with visible columns only</value></data>
 </root>

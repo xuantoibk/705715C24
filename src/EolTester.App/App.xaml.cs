@@ -293,9 +293,9 @@ public partial class App : Application
         services.AddSingleton<IRuntimeStateStore>(_ => new JsonRuntimeStateStore(AppPaths.ConfigDirectory));
         services.AddSingleton<ICsvExportSettingsStore>(_ => new JsonCsvExportSettingsStore(AppPaths.ConfigDirectory));
         services.AddSingleton<ICsvResultExportService, CsvResultExportService>();
-        services.AddSingleton<IBarcodeScanLogService>(_ => new BarcodeScanLogService(AppPaths.ScanLogDirectory));
-        // Tab History (loi 1.0.31): lich su loi theo ngay trong Logs, tu xoa file log qua 30 ngay.
-        services.AddSingleton<IErrorHistoryService>(_ => new ErrorHistoryService(AppPaths.LogsDirectory));
+        // Loi 1.1.0: co so du lieu SQLite (ket qua test 1 nam, lich su loi 60 ngay) + chong trung scanlog + lich su loi
+        // (file log giu 15 ngay) — dang ky EolDataStore, TestResultRecorder, IBarcodeScanLogService, IErrorHistoryService.
+        services.AddEolDataStorage();
         services.AddSingleton<IAuditLogService>(_ => new SqliteAuditLogService(AppPaths.AuditLogDatabasePath));
         services.AddSingleton<IUserStore>(_ => new FileUserStore(
             AppPaths.ConfigDirectory,
