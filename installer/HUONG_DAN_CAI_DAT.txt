@@ -1,0 +1,71 @@
+﻿HƯỚNG DẪN CÀI ĐẶT EOL TESTER 705715 (MÁY C24) BẰNG BỘ CÀI — TỪ BẢN 1.0.22
+==========================================================================
+Phát hành: 09/12/2026 · Lõi 1.0.22
+File cài đặt: Setup-EOL-Tester-C24-v1.0.22.exe (khoảng 45 MB)
+Thời gian làm: khoảng 10 phút, máy phải dừng sản xuất trong lúc cài.
+
+
+1. THAY ĐỔI SO VỚI CÁCH CŨ
+--------------------------
+Trước đây: chép cả thư mục APP sang máy, cài đặt của máy nằm lẫn trong thư mục APP → chép đè là mất cài đặt.
+Từ bản 1.0.22: chạy 1 file Setup, chương trình và cài đặt nằm ở 2 chỗ riêng:
+  - Chương trình : C:\Program Files\EOL Tester C24
+  - Cài đặt      : C:\ProgramData\EolTester-C24
+                   (kết nối PLC, Set Spec, giới hạn High/Low, nhãn I/O, tài khoản, nhật ký, mã đã quét)
+  - File CSV kết quả: KHÔNG đổi — vẫn ở thư mục đã chọn ở tab Set Spec (mặc định Documents\EolTester\csv_export).
+Cập nhật bản mới sau này chỉ cần chạy file Setup mới — cài đặt giữ nguyên, không phải chép gì.
+
+
+2. CẦN CHUẨN BỊ
+---------------
+  - Mật khẩu tài khoản quản trị (admin) của Windows trên máy — Windows sẽ hỏi khi chạy Setup.
+  - Biết thư mục APP đang chạy trên máy (thư mục có file EolTester.App.exe).
+  - Chụp ảnh tab "Set Spec." và tab "Cài Đặt / Giới Thiệu" để so sau khi cài.
+
+
+3. TUYỆT ĐỐI KHÔNG LÀM
+----------------------
+  - KHÔNG chạy ResetCache.exe — công cụ này XÓA toàn bộ cài đặt.
+  - KHÔNG xóa thư mục APP cũ ngay — giữ lại ít nhất vài tuần để còn quay lại được.
+  - KHÔNG chạy cùng lúc bản cũ (thư mục APP) và bản cài đặt — 2 bản tranh nhau cổng COM.
+
+
+4. CÀI LẦN ĐẦU (máy đang chạy bản chép tay)
+-------------------------------------------
+B1. Đóng app EOL Tester bằng nút X, chờ cửa sổ tắt hẳn.
+B2. Chép file Setup-EOL-Tester-C24-v1.0.22.exe vào máy (Desktop hoặc USB), bấm đúp để chạy.
+B3. Windows hỏi "Do you want to allow this app to make changes..." → bấm Yes (nhập mật khẩu admin nếu được hỏi).
+B4. Trang "Thư mục cài đặt": giữ nguyên C:\Program Files\EOL Tester C24 → bấm Tiếp.
+B5. Trang "Tùy chọn thêm":
+      [x] Tạo biểu tượng ngoài Desktop               (nên chọn)
+      [ ] Tự mở EOL Tester C24 khi đăng nhập Windows (chọn nếu muốn bật máy là tự mở chương trình)
+    → bấm Tiếp.
+B6. Trang "Chuyển cài đặt từ bản cũ": bấm "Chọn..." → chọn thư mục APP cũ (bước 2) → bấm Tiếp.
+    Bộ cài sẽ CHÉP (không xóa) cài đặt, nhật ký, danh sách mã đã quét từ thư mục cũ sang bản cài đặt.
+    Nếu báo "Không thấy thư mục cài đặt cũ" → chọn sai thư mục, chọn lại đúng thư mục có EolTester.App.exe.
+B7. Trang "Sẵn sàng cài đặt": xem lại 3 dòng (thư mục chương trình, thư mục dữ liệu, chuyển cài đặt từ) → bấm Cài đặt.
+B8. Trang cuối: để dấu chọn "Mở EOL Tester C24 ngay" → bấm Hoàn tất.
+B9. Kiểm tra: so tab "Set Spec." và "Cài Đặt / Giới Thiệu" với ảnh đã chụp; kiểm tra đèn kết nối PLC; quét thử
+    1 mã. Từ giờ mở chương trình bằng biểu tượng "EOL Tester C24" ngoài Desktop hoặc trong menu Start.
+B10. Đổi tên thư mục APP cũ (VD thêm "_KHONG-DUNG") để không ai mở nhầm bản cũ.
+
+
+5. CÀI BẢN MỚI SAU NÀY (máy đã có bản cài đặt)
+----------------------------------------------
+Đóng app → chạy file Setup mới → Yes → Tiếp... → Cài đặt → Hoàn tất. Không có trang chuyển cài đặt, cài đặt
+của máy giữ nguyên. Nếu quên đóng app, bộ cài sẽ nhắc đóng trước khi tiếp tục.
+
+
+6. CÁC VIỆC KHÁC
+----------------
+  - Mở thư mục cài đặt/nhật ký: menu Start → "EOL Tester C24" → "Thư mục dữ liệu EOL Tester C24 (cài đặt, nhật ký)".
+    (Thư mục C:\ProgramData bị Windows ẩn — gõ thẳng đường dẫn vào thanh địa chỉ của File Explorer cũng được.)
+  - Sửa tay file SeedData (chỉ khi được kỹ sư hướng dẫn): đặt file .csv cùng tên vào
+    C:\ProgramData\EolTester-C24\SeedData\  — chương trình ưu tiên file ở đây hơn file trong Program Files.
+  - Gỡ chương trình: Settings → Apps → "EOL Tester C24" → Uninstall. Cài đặt và nhật ký trong C:\ProgramData
+    vẫn GIỮ LẠI — cài lại sẽ dùng tiếp.
+  - Quay lại bản cũ khẩn cấp: đóng bản cài đặt, mở EolTester.App.exe trong thư mục APP cũ. Bản cũ dùng cài đặt
+    cũ của nó (thời điểm trước khi cài) — các thay đổi làm sau khi cài sẽ không có ở bản cũ.
+  - Kiểm tra chương trình đang dùng thư mục cài đặt nào: mở file nhật ký mới nhất trong
+    C:\ProgramData\EolTester-C24\Logs bằng Notepad, dòng "Thư mục cấu hình/log" phải ghi
+    "C:\ProgramData\EolTester-C24 (bản cài đặt, theo data-root.txt)".

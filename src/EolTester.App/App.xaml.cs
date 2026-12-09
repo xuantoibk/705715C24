@@ -76,7 +76,7 @@ public partial class App : Application
             .CreateLogger();
 
         Log.Information("Thư mục cấu hình/log: {Root} ({Kind})", AppPaths.RootDirectory,
-            AppPaths.UsingExeRelativeRoot ? "cạnh exe" : "%LocalAppData% (exe không ghi được)");
+            AppPaths.RootDescription);
 
         if (!EnsureSeedFiles()) return;
 
@@ -297,7 +297,7 @@ public partial class App : Application
         services.AddSingleton<IAuditLogService>(_ => new SqliteAuditLogService(AppPaths.AuditLogDatabasePath));
         services.AddSingleton<IUserStore>(_ => new FileUserStore(
             AppPaths.ConfigDirectory,
-            Path.Combine(AppContext.BaseDirectory, "SeedData", "users-seed.csv")));
+            AppPaths.SeedFilePath("users-seed.csv")));
         services.AddSingleton<IAuthenticationService, AuthenticationService>();
 
         services.AddSingleton<ILanguagePreferenceStore>(_ => new JsonLanguagePreferenceStore(AppPaths.ConfigDirectory));

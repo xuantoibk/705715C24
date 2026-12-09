@@ -33,3 +33,6 @@ AppData/
 *.db
 *.db-shm
 *.db-wal
+
+# Bộ cài Inno Setup đã build (tạo lại bằng EolTester.Platform/tools/installer/Build-Installer.ps1)
+installer/Output/
