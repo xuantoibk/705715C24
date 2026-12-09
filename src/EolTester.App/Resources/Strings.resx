@@ -254,6 +254,7 @@
   <data name="Notify_ScanBlockedNoData" xml:space="preserve"><value>Không nhận mã quét: chưa đọc được trạng thái máy từ PLC (chưa kết nối?)</value></data>
   <data name="Notify_ScanRejectedFixedText" xml:space="preserve"><value>Từ chối mã {0}: phần text cố định quanh serial không khớp mã Scan ghi nhận gần nhất</value></data>
   <data name="Notify_ScanRejectedLength" xml:space="preserve"><value>Từ chối mã {0}: dài hơn {1} ký tự — không ghi nhận</value></data>
+  <data name="Notify_ScanRejectedTooShort" xml:space="preserve"><value>Từ chối mã {0}: ngắn hơn {1} ký tự (thiếu ký tự) — không ghi nhận, quét lại</value></data>
   <data name="Notify_ScanRejectedNgRetest" xml:space="preserve"><value>Từ chối mã {0}: sản phẩm trước NG — phải quét lại đúng mã {1} để test lại</value></data>
   <data name="Notify_ScanRejectedPrevNotOk" xml:space="preserve"><value>Từ chối mã {0}: mã {1} chưa có kết quả OK/NG (test bị dừng giữa chừng) — quét lại mã {1} để test lại</value></data>
   <data name="Notify_ScanRejectedTesting" xml:space="preserve"><value>Từ chối mã {0}: mã {1} đang test — chờ máy test xong rồi quét mã mới</value></data>

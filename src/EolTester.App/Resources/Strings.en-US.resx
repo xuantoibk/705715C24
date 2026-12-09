@@ -254,6 +254,7 @@
   <data name="Notify_ScanBlockedNoData" xml:space="preserve"><value>Scan ignored: machine status not available from PLC (not connected?)</value></data>
   <data name="Notify_ScanRejectedFixedText" xml:space="preserve"><value>Rejected code {0}: fixed text around the serial does not match the last recorded scan</value></data>
   <data name="Notify_ScanRejectedLength" xml:space="preserve"><value>Rejected {0}: longer than {1} characters — not recorded</value></data>
+  <data name="Notify_ScanRejectedTooShort" xml:space="preserve"><value>Rejected {0}: shorter than {1} characters (missing characters) — not recorded, scan again</value></data>
   <data name="Notify_ScanRejectedNgRetest" xml:space="preserve"><value>Rejected code {0}: previous product was NG — rescan the same code {1} to retest</value></data>
   <data name="Notify_ScanRejectedPrevNotOk" xml:space="preserve"><value>Rejected code {0}: code {1} has no OK/NG result (test stopped midway) — rescan {1} to retest</value></data>
   <data name="Notify_ScanRejectedTesting" xml:space="preserve"><value>Rejected code {0}: code {1} is being tested — wait for the test to finish, then scan the next code</value></data>
