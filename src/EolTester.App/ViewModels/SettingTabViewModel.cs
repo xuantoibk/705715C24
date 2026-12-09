@@ -137,6 +137,13 @@ public partial class SettingTabViewModel : ObservableObject, ISettingTabViewMode
         }
 
         await _polling.WriteStepLimitsAsync(allSteps);
+
+        // Ma Line / Nguoi van hanh (loi 1.0.30): chi luu khi bam nut nay — chot truoc khi PersistAndPush ghi file
+        if (OperationalSettings.CommitLineInfoEdits() is { } lineInfoChange)
+        {
+            await _auditLog.LogAsync(userName, "Đổi thông tin LINE",
+                oldValue: lineInfoChange.OldValue, newValue: lineInfoChange.NewValue);
+        }
         await OperationalSettings.PersistAndPushParametersAsync();
 
         SnapshotSteps();

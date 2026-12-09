@@ -27,10 +27,10 @@
 
   <!-- Header -->
   <data name="Header_Title" xml:space="preserve"><value>MÁY KIỂM TRA END-OF-LINE 705/715</value></data>
-  <data name="Header_Tab_Main" xml:space="preserve"><value>Trang Tự Động</value></data>
-  <data name="Header_Tab_Monitor" xml:space="preserve"><value>Giám Sát / Thủ Công</value></data>
-  <data name="Header_Tab_Setup" xml:space="preserve"><value>Cài Đặt / Giới Thiệu</value></data>
-  <data name="Header_Tab_Setting" xml:space="preserve"><value>Set Spec.</value></data>
+  <data name="Header_Tab_Main" xml:space="preserve"><value>Trang Chính</value></data>
+  <data name="Header_Tab_Monitor" xml:space="preserve"><value>Thủ công</value></data>
+  <data name="Header_Tab_Setup" xml:space="preserve"><value>Cài đặt</value></data>
+  <data name="Header_Tab_Setting" xml:space="preserve"><value>Thông số</value></data>
   <data name="Header_LoginUserTooltip" xml:space="preserve"><value>Tên đăng nhập</value></data>
   <data name="Header_LoginPasswordTooltip" xml:space="preserve"><value>Mật khẩu</value></data>
   <data name="Header_Login" xml:space="preserve"><value>Đăng nhập</value></data>
@@ -51,7 +51,7 @@
   <data name="Footer_ConfirmNg" xml:space="preserve"><value>XÁC NHẬN HÀNG NG</value></data>
   <data name="Footer_ScanBarcode" xml:space="preserve"><value>SCAN BARCODE</value></data>
   <data name="Footer_ScanInput" xml:space="preserve"><value>Mã Scan quét được</value></data>
-  <data name="Footer_ScanRecognized" xml:space="preserve"><value>Mã Scan ghi nhận</value></data>
+  <data name="Footer_ScanRecognized" xml:space="preserve"><value>Mã Scan đang kiểm tra</value></data>
   <data name="Footer_Operation" xml:space="preserve"><value>OPERATION</value></data>
   <data name="Footer_Reset" xml:space="preserve"><value>RESET</value></data>
   <data name="Footer_Statistics" xml:space="preserve"><value>THỐNG KÊ</value></data>
@@ -79,7 +79,7 @@
   <data name="Main_PlcGain" xml:space="preserve"><value>Hệ số PLC (Gain)</value></data>
   <data name="Main_SignalIndicator" xml:space="preserve"><value>Chỉ báo tín hiệu</value></data>
   <data name="Main_NotificationHistory" xml:space="preserve"><value>Lịch sử thông báo / lỗi</value></data>
-  <data name="Main_LastRecordedScan" xml:space="preserve"><value>Mã Scan ghi nhận cuối</value></data>
+  <data name="Main_LastRecordedScan" xml:space="preserve"><value>Mã sản phẩm OK gần nhất</value></data>
   <data name="Main_NotConfigured" xml:space="preserve"><value>chưa cấu hình</value></data>
   <data name="Main_OkNg" xml:space="preserve"><value>OK / NG</value></data>
   <data name="Main_ResultHeader" xml:space="preserve"><value>Kết quả</value></data>
@@ -205,7 +205,7 @@
   <data name="Setting_CsvOutputDirectory" xml:space="preserve"><value>Thư mục lưu</value></data>
   <data name="Setting_Browse" xml:space="preserve"><value>Duyệt...</value></data>
   <data name="Setting_CsvColumns" xml:space="preserve"><value>Cột dữ liệu tùy chỉnh (Dxxxx, cách nhau bằng dấu phẩy)</value></data>
-  <data name="Setting_CsvColumnsHint" xml:space="preserve"><value>VD: D50, D74.2 — hoặc chọn từ danh sách gợi ý bên cạnh</value></data>
+  <data name="Setting_CsvColumnsHint" xml:space="preserve"><value>VD: D50, D74.2, &lt;STT&gt;, &lt;date&gt; — hoặc chọn từ danh sách gợi ý bên cạnh. Luôn tự có nếu không khai: &lt;barcode&gt; Barcode (đầu), &lt;OKNG&gt; OK/NG, &lt;MODE&gt; MODE và &lt;TESTTIME&gt; TIME giờ test (cuối cùng). Tùy chọn: &lt;LINE&gt; Mã Line, &lt;OPERATOR&gt; Người vận hành</value></data>
   <data name="Setting_CsvSuggestionHint" xml:space="preserve"><value>Chọn để chèn địa chỉ...</value></data>
   <data name="Setting_CsvInvalidAddress" xml:space="preserve"><value>Địa chỉ không hợp lệ hoặc không có trong spec-register-map.csv: {0}</value></data>
   <data name="Setting_SaveCsvExportSettings" xml:space="preserve"><value>Lưu cấu hình CSV</value></data>
@@ -213,6 +213,16 @@
   <data name="Setting_CsvTokenDate" xml:space="preserve"><value>Ngày (Date)</value></data>
   <data name="Setting_CsvTokenTime" xml:space="preserve"><value>Giờ (Time)</value></data>
   <data name="Setting_CsvTokenJob" xml:space="preserve"><value>Job ID</value></data>
+  <data name="Setting_CsvTokenOkNg" xml:space="preserve"><value>Kết quả cuối OK/NG</value></data>
+  <data name="Setting_CsvTokenMode" xml:space="preserve"><value>Chế độ quét SCAN/REV</value></data>
+  <data name="Setting_LineInfoTitle" xml:space="preserve"><value>Thông tin LINE</value></data>
+  <data name="Setting_LineCode" xml:space="preserve"><value>Mã Line</value></data>
+  <data name="Setting_OperatorName" xml:space="preserve"><value>Người vận hành</value></data>
+  <data name="Setting_LineInfoCurrent" xml:space="preserve"><value>Giá trị đang ghi CSV — Mã Line: {0} · Người vận hành: {1}</value></data>
+  <data name="Setting_LineInfoEmpty" xml:space="preserve"><value>(trống)</value></data>
+  <data name="Setting_CsvTokenBarcode" xml:space="preserve"><value>Barcode (mã quét)</value></data>
+  <data name="Setting_CsvTokenLine" xml:space="preserve"><value>Mã Line</value></data>
+  <data name="Setting_CsvTokenOperator" xml:space="preserve"><value>Người vận hành</value></data>
 
   <!-- License window -->
   <data name="License_Title" xml:space="preserve"><value>Đăng ký bản quyền — EOL Tester 705/715</value></data>
@@ -244,15 +254,15 @@
   <data name="Notify_ScanLogWriteFailed" xml:space="preserve"><value>Ghi scanlog chống trùng barcode thất bại: {0}</value></data>
   <data name="Notify_PlcAlarm" xml:space="preserve"><value>LỖI: {0}</value></data>
   <data name="Notify_PlcAlarmCleared" xml:space="preserve"><value>Đã hết lỗi: {0}</value></data>
-  <data name="Notify_CsvWriteSkippedEmptyBarcode" xml:space="preserve"><value>Bỏ qua ghi CSV/scanlog: Mã Scan ghi nhận đang rỗng</value></data>
+  <data name="Notify_CsvWriteSkippedEmptyBarcode" xml:space="preserve"><value>Bỏ qua ghi CSV/scanlog: Mã Scan đang kiểm tra đang rỗng</value></data>
   <data name="Notify_ScanRejectedInvalidSerial" xml:space="preserve"><value>Từ chối mã {0}: không trích xuất được số thứ tự hợp lệ</value></data>
   <data name="Notify_ScanRejectedOrder" xml:space="preserve"><value>Từ chối mã {0}: sai thứ tự (số thứ tự {1} không phải {2})</value></data>
   <data name="Notify_ScanCaptured" xml:space="preserve"><value>Đã quét: {0} — chờ PLC xác nhận</value></data>
   <data name="Notify_ScanConfirmNoBuffer" xml:space="preserve"><value>PLC xác nhận (SIGNAL_SCAN_CONFIRM) nhưng ô "Mã Scan quét được" đang rỗng — chưa có mã để ghi nhận</value></data>
-  <data name="Notify_ScanBlockedMachineBusy" xml:space="preserve"><value>Không nhận mã quét: máy đang bận (SIGNAL_MACHINE_WAITING ≠ 0)</value></data>
+  <data name="Notify_ScanBlockedMachineBusy" xml:space="preserve"><value>Không nhận mã quét: máy chưa sẵn sàng</value></data>
   <data name="Notify_ScanBlockedCycleRunning" xml:space="preserve"><value>Không nhận mã quét: chu trình trước chưa kết thúc (CMD_START ≠ 0)</value></data>
   <data name="Notify_ScanBlockedNoData" xml:space="preserve"><value>Không nhận mã quét: chưa đọc được trạng thái máy từ PLC (chưa kết nối?)</value></data>
-  <data name="Notify_ScanRejectedFixedText" xml:space="preserve"><value>Từ chối mã {0}: phần text cố định quanh serial không khớp mã Scan ghi nhận gần nhất</value></data>
+  <data name="Notify_ScanRejectedFixedText" xml:space="preserve"><value>Từ chối mã {0}: phần text cố định quanh serial không khớp Mã Scan đang kiểm tra</value></data>
   <data name="Notify_ScanRejectedLength" xml:space="preserve"><value>Từ chối mã {0}: dài hơn {1} ký tự — không ghi nhận</value></data>
   <data name="Notify_ScanRejectedTooShort" xml:space="preserve"><value>Từ chối mã {0}: ngắn hơn {1} ký tự (thiếu ký tự) — không ghi nhận, quét lại</value></data>
   <data name="Notify_ScanRejectedNgRetest" xml:space="preserve"><value>Từ chối mã {0}: sản phẩm trước NG — phải quét lại đúng mã {1} để test lại</value></data>
@@ -260,9 +270,76 @@
   <data name="Notify_ScanRejectedTesting" xml:space="preserve"><value>Từ chối mã {0}: mã {1} đang test — chờ máy test xong rồi quét mã mới</value></data>
   <data name="Notify_ScanIgnoredTesting" xml:space="preserve"><value>Mã {0} đang test — không gửi lại START. Nếu máy chưa chạy, nhấn START</value></data>
   <data name="Notify_TestNoResult" xml:space="preserve"><value>Mã {0}: máy báo test xong nhưng chưa có kết quả OK/NG — quét lại mã {0} để test lại</value></data>
+  <data name="Notify_TestAbnormalStop" xml:space="preserve"><value>Mã {0}: DỪNG BẤT THƯỜNG — máy không chạy test sau lệnh START (quá 1 giây chưa thấy máy chạy, chưa có D70.4)</value></data>
+  <data name="Notify_TestAbnormalStopRescan" xml:space="preserve"><value>Mã {0}: đã cho quét lại — quét lại mã {0} để test lại</value></data>
+  <data name="Notify_ScanBlockedNotReadyReason" xml:space="preserve"><value>Không nhận mã quét: máy chưa sẵn sàng — {0}</value></data>
+  <data name="Notify_TestAbnormalStopReason" xml:space="preserve"><value>Mã {0}: DỪNG BẤT THƯỜNG — máy không chạy test sau lệnh START: {1}</value></data>
+  <data name="Notify_NotReadyEmergency" xml:space="preserve"><value>Máy đang dừng khẩn (EMG)</value></data>
+  <data name="Notify_NotReadyAlarm" xml:space="preserve"><value>Máy đang báo lỗi — xem Lịch sử thông báo, nhấn Reset</value></data>
+  <data name="Notify_NotReadyManualMode" xml:space="preserve"><value>Máy đang ở chế độ MAN — chuyển sang AUTO</value></data>
+  <data name="Notify_NotReadySafetyArea" xml:space="preserve"><value>Vùng an toàn đang bị chặn</value></data>
+  <data name="Notify_NotReadyTesting" xml:space="preserve"><value>Máy đang test — chờ có kết quả</value></data>
+  <data name="Notify_NotReadyNoProduct" xml:space="preserve"><value>Chưa đặt sản phẩm lên đồ gá</value></data>
+  <data name="Notify_NotReadyReplaceProduct" xml:space="preserve"><value>Nhấc sản phẩm cũ ra và đặt sản phẩm mới</value></data>
+  <data name="Notify_NotReadyClamp" xml:space="preserve"><value>Xi lanh kẹp chưa về vị trí (CLAMP 1/2/3)</value></data>
   <data name="Notify_ScanNgRestored" xml:space="preserve"><value>Mã {0} đang NG từ trước khi mở lại app — chỉ nhận quét lại đúng mã {0} để test lại</value></data>
-  <data name="Notify_ScanRejectedDuplicate" xml:space="preserve"><value>Từ chối mã {0}: đã có trong kết quả hôm nay</value></data>
-  <data name="Notify_ScanRejectedSameAsLast" xml:space="preserve"><value>Từ chối mã {0}: trùng với mã Scan ghi nhận gần nhất</value></data>
+  <data name="Notify_ScanRejectedDuplicate" xml:space="preserve"><value>Từ chối mã {0}: đã test OK hôm nay</value></data>
+  <data name="Notify_ScanRejectedSameAsLast" xml:space="preserve"><value>Từ chối mã {0}: trùng với Mã Scan đang kiểm tra</value></data>
   <data name="Notify_ScanPipelineError" xml:space="preserve"><value>Lỗi xử lý mã quét {0}: {1}</value></data>
   <data name="Login_Error" xml:space="preserve"><value>Sai tên đăng nhập hoặc mật khẩu</value></data>
+  <data name="Header_Tab_History" xml:space="preserve"><value>Lịch sử / Lỗi</value></data>
+  <data name="History_Title" xml:space="preserve"><value>Ngày</value></data>
+  <data name="History_TimeRange" xml:space="preserve"><value>Khoảng giờ</value></data>
+  <data name="History_From" xml:space="preserve"><value>Từ</value></data>
+  <data name="History_To" xml:space="preserve"><value>Đến</value></data>
+  <data name="History_AllDay" xml:space="preserve"><value>Cả ngày</value></data>
+  <data name="History_CurrentHour" xml:space="preserve"><value>Giờ hiện tại</value></data>
+  <data name="History_Groups" xml:space="preserve"><value>Nhóm lỗi</value></data>
+  <data name="History_Group_PlcAlarm" xml:space="preserve"><value>Lỗi máy (PLC)</value></data>
+  <data name="History_Group_ScanRejected" xml:space="preserve"><value>Từ chối mã quét</value></data>
+  <data name="History_Group_TestAbnormal" xml:space="preserve"><value>Dừng bất thường</value></data>
+  <data name="History_Group_Communication" xml:space="preserve"><value>Mất kết nối PLC</value></data>
+  <data name="History_Group_FileWrite" xml:space="preserve"><value>Lỗi ghi file</value></data>
+  <data name="History_RetentionNote" xml:space="preserve"><value>Các ngày còn file lịch sử lỗi trên máy (mỗi ngày 1 file error-history-&lt;ngày&gt;.log, tự xóa sau 30 ngày)</value></data>
+  <data name="History_Summary" xml:space="preserve"><value>Hiển thị {0} / {1} lỗi — {2} lỗi đang bật</value></data>
+  <data name="History_Empty" xml:space="preserve"><value>Không có lỗi nào trong khoảng đã chọn</value></data>
+  <data name="History_ColTime" xml:space="preserve"><value>Thời gian</value></data>
+  <data name="History_ColGroup" xml:space="preserve"><value>Nhóm lỗi</value></data>
+  <data name="History_ColMessage" xml:space="preserve"><value>Nội dung</value></data>
+  <data name="History_ColBarcode" xml:space="preserve"><value>Mã sản phẩm</value></data>
+  <data name="History_ColSource" xml:space="preserve"><value>Vị trí</value></data>
+  <data name="History_ColEnd" xml:space="preserve"><value>Hết lỗi lúc</value></data>
+  <data name="History_ColDuration" xml:space="preserve"><value>Kéo dài</value></data>
+  <data name="History_StillActive" xml:space="preserve"><value>Đang bật</value></data>
+  <data name="History_EndUnknown" xml:space="preserve"><value>Không rõ (app đã tắt)</value></data>
+  <data name="Notify_PlcConnectionLost" xml:space="preserve"><value>Mất kết nối PLC</value></data>
+  <data name="Notify_PlcConnectionRestored" xml:space="preserve"><value>Đã kết nối lại PLC (mất kết nối {0})</value></data>
+  <data name="History_AllGroups" xml:space="preserve"><value>Tất cả nhóm</value></data>
+  <data name="History_GroupsSelected" xml:space="preserve"><value>{0}/{1} nhóm: {2}</value></data>
+  <data name="History_NoGroup" xml:space="preserve"><value>Chưa chọn nhóm nào</value></data>
+  <data name="History_ColDate" xml:space="preserve"><value>Ngày</value></data>
+  <data name="History_TodaySuffix" xml:space="preserve"><value>hôm nay</value></data>
+  <data name="History_Export" xml:space="preserve"><value>Xuất log</value></data>
+  <data name="History_ExportTitle" xml:space="preserve"><value>Xuất các dòng đang hiển thị (theo bộ lọc) ra file CSV</value></data>
+  <data name="History_ExportDone" xml:space="preserve"><value>Đã xuất {0} dòng: {1}</value></data>
+  <data name="History_ExportFailed" xml:space="preserve"><value>Xuất log thất bại: {0}</value></data>
+  <data name="History_ContinuesNextDay" xml:space="preserve"><value>Còn sang ngày sau</value></data>
+  <data name="Setting_LineInfoForbiddenHint" xml:space="preserve"><value>Không dùng ký tự , ; " (dấu phân cách cột CSV); dấu cách đầu/cuối tự bỏ khi lưu</value></data>
+  <data name="History_SubTabResults" xml:space="preserve"><value>Lịch sử</value></data>
+  <data name="History_SubTabAlarm" xml:space="preserve"><value>Lỗi</value></data>
+  <data name="Results_Result" xml:space="preserve"><value>Kết quả OK/NG</value></data>
+  <data name="Results_Mode" xml:space="preserve"><value>Chế độ SCAN/REV</value></data>
+  <data name="Results_Search" xml:space="preserve"><value>Tìm mã...</value></data>
+  <data name="Results_SearchHint" xml:space="preserve"><value>Gõ 1 phần mã sản phẩm để lọc</value></data>
+  <data name="Results_Ok" xml:space="preserve"><value>OK</value></data>
+  <data name="Results_Ng" xml:space="preserve"><value>NG</value></data>
+  <data name="Results_None" xml:space="preserve"><value>Chưa có kết quả</value></data>
+  <data name="Results_AllResults" xml:space="preserve"><value>Tất cả kết quả</value></data>
+  <data name="Results_AllModes" xml:space="preserve"><value>Tất cả chế độ</value></data>
+  <data name="Results_NoneSelected" xml:space="preserve"><value>Chưa chọn</value></data>
+  <data name="Results_Summary" xml:space="preserve"><value>Hiển thị {0} / {1} sản phẩm — OK {2} · NG {3}</value></data>
+  <data name="Results_Empty" xml:space="preserve"><value>Không có sản phẩm nào trong khoảng đã chọn</value></data>
+  <data name="Results_NoFiles" xml:space="preserve"><value>Chưa có file CSV kết quả của ngày này trong thư mục: {0}</value></data>
+  <data name="Results_Folder" xml:space="preserve"><value>Thư mục CSV: {0}</value></data>
+  <data name="Setting_CsvTokenTestTime" xml:space="preserve"><value>Giờ test HH:mm:ss (cột TIME, bắt buộc)</value></data>
 </root>

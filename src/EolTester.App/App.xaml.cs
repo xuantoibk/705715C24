@@ -294,6 +294,8 @@ public partial class App : Application
         services.AddSingleton<ICsvExportSettingsStore>(_ => new JsonCsvExportSettingsStore(AppPaths.ConfigDirectory));
         services.AddSingleton<ICsvResultExportService, CsvResultExportService>();
         services.AddSingleton<IBarcodeScanLogService>(_ => new BarcodeScanLogService(AppPaths.ScanLogDirectory));
+        // Tab History (loi 1.0.31): lich su loi theo ngay trong Logs, tu xoa file log qua 30 ngay.
+        services.AddSingleton<IErrorHistoryService>(_ => new ErrorHistoryService(AppPaths.LogsDirectory));
         services.AddSingleton<IAuditLogService>(_ => new SqliteAuditLogService(AppPaths.AuditLogDatabasePath));
         services.AddSingleton<IUserStore>(_ => new FileUserStore(
             AppPaths.ConfigDirectory,
@@ -314,6 +316,7 @@ public partial class App : Application
         services.AddSingleton<OperationalSettingsViewModel>();
         services.AddSingleton<CsvExportSettingsViewModel>();
         services.AddSingleton<MonitorTabViewModel>();
+        services.AddSingleton<HistoryTabViewModel>();
         services.AddSingleton<SetupTabViewModel>();
         services.AddSingleton<ShellViewModel>();
         services.AddSingleton<MainWindow>();

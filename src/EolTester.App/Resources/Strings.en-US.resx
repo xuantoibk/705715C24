@@ -27,10 +27,10 @@
 
   <!-- Header -->
   <data name="Header_Title" xml:space="preserve"><value>END-OF-LINE TEST MACHINE 705/715</value></data>
-  <data name="Header_Tab_Main" xml:space="preserve"><value>Automatic</value></data>
-  <data name="Header_Tab_Monitor" xml:space="preserve"><value>Monitor / Manual</value></data>
-  <data name="Header_Tab_Setup" xml:space="preserve"><value>Setup / About</value></data>
-  <data name="Header_Tab_Setting" xml:space="preserve"><value>Set Spec.</value></data>
+  <data name="Header_Tab_Main" xml:space="preserve"><value>Main</value></data>
+  <data name="Header_Tab_Monitor" xml:space="preserve"><value>Manual</value></data>
+  <data name="Header_Tab_Setup" xml:space="preserve"><value>Setting</value></data>
+  <data name="Header_Tab_Setting" xml:space="preserve"><value>Specification</value></data>
   <data name="Header_LoginUserTooltip" xml:space="preserve"><value>Username</value></data>
   <data name="Header_LoginPasswordTooltip" xml:space="preserve"><value>Password</value></data>
   <data name="Header_Login" xml:space="preserve"><value>Login</value></data>
@@ -51,7 +51,7 @@
   <data name="Footer_ConfirmNg" xml:space="preserve"><value>CONFIRM NG</value></data>
   <data name="Footer_ScanBarcode" xml:space="preserve"><value>SCAN BARCODE</value></data>
   <data name="Footer_ScanInput" xml:space="preserve"><value>Scanned code</value></data>
-  <data name="Footer_ScanRecognized" xml:space="preserve"><value>Recognized code</value></data>
+  <data name="Footer_ScanRecognized" xml:space="preserve"><value>Code under test</value></data>
   <data name="Footer_Operation" xml:space="preserve"><value>OPERATION</value></data>
   <data name="Footer_Reset" xml:space="preserve"><value>RESET</value></data>
   <data name="Footer_Statistics" xml:space="preserve"><value>STATISTICS</value></data>
@@ -79,7 +79,7 @@
   <data name="Main_PlcGain" xml:space="preserve"><value>PLC Gain</value></data>
   <data name="Main_SignalIndicator" xml:space="preserve"><value>Signal indicators</value></data>
   <data name="Main_NotificationHistory" xml:space="preserve"><value>Notification / error history</value></data>
-  <data name="Main_LastRecordedScan" xml:space="preserve"><value>Last recognized code</value></data>
+  <data name="Main_LastRecordedScan" xml:space="preserve"><value>Last OK product code</value></data>
   <data name="Main_NotConfigured" xml:space="preserve"><value>not configured</value></data>
   <data name="Main_OkNg" xml:space="preserve"><value>OK / NG</value></data>
   <data name="Main_ResultHeader" xml:space="preserve"><value>Result</value></data>
@@ -205,7 +205,7 @@
   <data name="Setting_CsvOutputDirectory" xml:space="preserve"><value>Output folder</value></data>
   <data name="Setting_Browse" xml:space="preserve"><value>Browse...</value></data>
   <data name="Setting_CsvColumns" xml:space="preserve"><value>Custom data columns (Dxxxx, comma-separated)</value></data>
-  <data name="Setting_CsvColumnsHint" xml:space="preserve"><value>E.g.: D50, D74.2 — or pick from the suggestion list next to it</value></data>
+  <data name="Setting_CsvColumnsHint" xml:space="preserve"><value>E.g.: D50, D74.2, &lt;STT&gt;, &lt;date&gt; — or pick from the suggestion list next to it. Always added if not listed: &lt;barcode&gt; Barcode (first), &lt;OKNG&gt; OK/NG, &lt;MODE&gt; MODE and &lt;TESTTIME&gt; TIME test time (last). Optional: &lt;LINE&gt; line code, &lt;OPERATOR&gt; operator</value></data>
   <data name="Setting_CsvSuggestionHint" xml:space="preserve"><value>Pick to insert address...</value></data>
   <data name="Setting_CsvInvalidAddress" xml:space="preserve"><value>Invalid address or not found in spec-register-map.csv: {0}</value></data>
   <data name="Setting_SaveCsvExportSettings" xml:space="preserve"><value>Save CSV settings</value></data>
@@ -213,6 +213,16 @@
   <data name="Setting_CsvTokenDate" xml:space="preserve"><value>Date</value></data>
   <data name="Setting_CsvTokenTime" xml:space="preserve"><value>Time</value></data>
   <data name="Setting_CsvTokenJob" xml:space="preserve"><value>Job ID</value></data>
+  <data name="Setting_CsvTokenOkNg" xml:space="preserve"><value>Final result OK/NG</value></data>
+  <data name="Setting_CsvTokenMode" xml:space="preserve"><value>Scan mode SCAN/REV</value></data>
+  <data name="Setting_LineInfoTitle" xml:space="preserve"><value>LINE information</value></data>
+  <data name="Setting_LineCode" xml:space="preserve"><value>Line code</value></data>
+  <data name="Setting_OperatorName" xml:space="preserve"><value>Operator</value></data>
+  <data name="Setting_LineInfoCurrent" xml:space="preserve"><value>Value written to CSV — Line code: {0} · Operator: {1}</value></data>
+  <data name="Setting_LineInfoEmpty" xml:space="preserve"><value>(empty)</value></data>
+  <data name="Setting_CsvTokenBarcode" xml:space="preserve"><value>Barcode (scanned code)</value></data>
+  <data name="Setting_CsvTokenLine" xml:space="preserve"><value>Line code</value></data>
+  <data name="Setting_CsvTokenOperator" xml:space="preserve"><value>Operator</value></data>
 
   <!-- License window -->
   <data name="License_Title" xml:space="preserve"><value>License Registration — EOL Tester 705/715</value></data>
@@ -244,15 +254,15 @@
   <data name="Notify_ScanLogWriteFailed" xml:space="preserve"><value>Failed to write barcode dedup scanlog: {0}</value></data>
   <data name="Notify_PlcAlarm" xml:space="preserve"><value>ERROR: {0}</value></data>
   <data name="Notify_PlcAlarmCleared" xml:space="preserve"><value>Error cleared: {0}</value></data>
-  <data name="Notify_CsvWriteSkippedEmptyBarcode" xml:space="preserve"><value>Skipped CSV/scanlog write: recorded scan code is empty</value></data>
+  <data name="Notify_CsvWriteSkippedEmptyBarcode" xml:space="preserve"><value>Skipped CSV/scanlog write: code under test is empty</value></data>
   <data name="Notify_ScanRejectedInvalidSerial" xml:space="preserve"><value>Rejected code {0}: could not extract a valid serial number</value></data>
   <data name="Notify_ScanRejectedOrder" xml:space="preserve"><value>Rejected code {0}: out of sequence (serial {1} is not {2})</value></data>
   <data name="Notify_ScanCaptured" xml:space="preserve"><value>Scanned: {0} — waiting for PLC confirmation</value></data>
   <data name="Notify_ScanConfirmNoBuffer" xml:space="preserve"><value>PLC confirm (SIGNAL_SCAN_CONFIRM) received but "Scanned code" field is empty — nothing to record</value></data>
-  <data name="Notify_ScanBlockedMachineBusy" xml:space="preserve"><value>Scan ignored: machine busy (SIGNAL_MACHINE_WAITING ≠ 0)</value></data>
+  <data name="Notify_ScanBlockedMachineBusy" xml:space="preserve"><value>Scan ignored: machine not ready</value></data>
   <data name="Notify_ScanBlockedCycleRunning" xml:space="preserve"><value>Scan ignored: previous cycle still running (CMD_START ≠ 0)</value></data>
   <data name="Notify_ScanBlockedNoData" xml:space="preserve"><value>Scan ignored: machine status not available from PLC (not connected?)</value></data>
-  <data name="Notify_ScanRejectedFixedText" xml:space="preserve"><value>Rejected code {0}: fixed text around the serial does not match the last recorded scan</value></data>
+  <data name="Notify_ScanRejectedFixedText" xml:space="preserve"><value>Rejected code {0}: fixed text around the serial does not match the code under test</value></data>
   <data name="Notify_ScanRejectedLength" xml:space="preserve"><value>Rejected {0}: longer than {1} characters — not recorded</value></data>
   <data name="Notify_ScanRejectedTooShort" xml:space="preserve"><value>Rejected {0}: shorter than {1} characters (missing characters) — not recorded, scan again</value></data>
   <data name="Notify_ScanRejectedNgRetest" xml:space="preserve"><value>Rejected code {0}: previous product was NG — rescan the same code {1} to retest</value></data>
@@ -260,9 +270,76 @@
   <data name="Notify_ScanRejectedTesting" xml:space="preserve"><value>Rejected code {0}: code {1} is being tested — wait for the test to finish, then scan the next code</value></data>
   <data name="Notify_ScanIgnoredTesting" xml:space="preserve"><value>Code {0} is being tested — START not resent. If the machine has not started, press START</value></data>
   <data name="Notify_TestNoResult" xml:space="preserve"><value>Code {0}: test finished without an OK/NG result — rescan {0} to retest</value></data>
+  <data name="Notify_TestAbnormalStop" xml:space="preserve"><value>Code {0}: ABNORMAL STOP — machine did not run the test after START (not running for over 1 second, no D70.4)</value></data>
+  <data name="Notify_TestAbnormalStopRescan" xml:space="preserve"><value>Code {0}: rescan allowed — rescan {0} to retest</value></data>
+  <data name="Notify_ScanBlockedNotReadyReason" xml:space="preserve"><value>Scan ignored: machine not ready — {0}</value></data>
+  <data name="Notify_TestAbnormalStopReason" xml:space="preserve"><value>Code {0}: ABNORMAL STOP — machine did not run the test after START: {1}</value></data>
+  <data name="Notify_NotReadyEmergency" xml:space="preserve"><value>Emergency stop active (EMG)</value></data>
+  <data name="Notify_NotReadyAlarm" xml:space="preserve"><value>Machine alarm active — check Notification history, press Reset</value></data>
+  <data name="Notify_NotReadyManualMode" xml:space="preserve"><value>Machine is in MAN mode — switch to AUTO</value></data>
+  <data name="Notify_NotReadySafetyArea" xml:space="preserve"><value>Safety area is blocked</value></data>
+  <data name="Notify_NotReadyTesting" xml:space="preserve"><value>Machine is testing — wait for the result</value></data>
+  <data name="Notify_NotReadyNoProduct" xml:space="preserve"><value>No product on the fixture</value></data>
+  <data name="Notify_NotReadyReplaceProduct" xml:space="preserve"><value>Remove the old product and place a new one</value></data>
+  <data name="Notify_NotReadyClamp" xml:space="preserve"><value>Clamp cylinders not in position (CLAMP 1/2/3)</value></data>
   <data name="Notify_ScanNgRestored" xml:space="preserve"><value>Code {0} was NG before the app restarted — only a rescan of {0} is accepted, to retest it</value></data>
-  <data name="Notify_ScanRejectedDuplicate" xml:space="preserve"><value>Rejected code {0}: already present in today's results</value></data>
-  <data name="Notify_ScanRejectedSameAsLast" xml:space="preserve"><value>Rejected code {0}: identical to the last recorded scan</value></data>
+  <data name="Notify_ScanRejectedDuplicate" xml:space="preserve"><value>Rejected code {0}: already tested OK today</value></data>
+  <data name="Notify_ScanRejectedSameAsLast" xml:space="preserve"><value>Rejected code {0}: identical to the code under test</value></data>
   <data name="Notify_ScanPipelineError" xml:space="preserve"><value>Error processing scanned code {0}: {1}</value></data>
   <data name="Login_Error" xml:space="preserve"><value>Incorrect username or password</value></data>
+  <data name="Header_Tab_History" xml:space="preserve"><value>History / Alarm</value></data>
+  <data name="History_Title" xml:space="preserve"><value>Date</value></data>
+  <data name="History_TimeRange" xml:space="preserve"><value>Time range</value></data>
+  <data name="History_From" xml:space="preserve"><value>From</value></data>
+  <data name="History_To" xml:space="preserve"><value>To</value></data>
+  <data name="History_AllDay" xml:space="preserve"><value>All day</value></data>
+  <data name="History_CurrentHour" xml:space="preserve"><value>Current hour</value></data>
+  <data name="History_Groups" xml:space="preserve"><value>Error groups</value></data>
+  <data name="History_Group_PlcAlarm" xml:space="preserve"><value>Machine alarm (PLC)</value></data>
+  <data name="History_Group_ScanRejected" xml:space="preserve"><value>Scan rejected</value></data>
+  <data name="History_Group_TestAbnormal" xml:space="preserve"><value>Abnormal stop</value></data>
+  <data name="History_Group_Communication" xml:space="preserve"><value>PLC connection lost</value></data>
+  <data name="History_Group_FileWrite" xml:space="preserve"><value>File write error</value></data>
+  <data name="History_RetentionNote" xml:space="preserve"><value>Days that still have an error-history file on this PC (one error-history-&lt;date&gt;.log per day, deleted after 30 days)</value></data>
+  <data name="History_Summary" xml:space="preserve"><value>Showing {0} of {1} errors — {2} active</value></data>
+  <data name="History_Empty" xml:space="preserve"><value>No errors in the selected range</value></data>
+  <data name="History_ColTime" xml:space="preserve"><value>Time</value></data>
+  <data name="History_ColGroup" xml:space="preserve"><value>Group</value></data>
+  <data name="History_ColMessage" xml:space="preserve"><value>Details</value></data>
+  <data name="History_ColBarcode" xml:space="preserve"><value>Barcode</value></data>
+  <data name="History_ColSource" xml:space="preserve"><value>Source</value></data>
+  <data name="History_ColEnd" xml:space="preserve"><value>Cleared at</value></data>
+  <data name="History_ColDuration" xml:space="preserve"><value>Duration</value></data>
+  <data name="History_StillActive" xml:space="preserve"><value>Active</value></data>
+  <data name="History_EndUnknown" xml:space="preserve"><value>Unknown (app closed)</value></data>
+  <data name="Notify_PlcConnectionLost" xml:space="preserve"><value>PLC connection lost</value></data>
+  <data name="Notify_PlcConnectionRestored" xml:space="preserve"><value>PLC reconnected (lost for {0})</value></data>
+  <data name="History_AllGroups" xml:space="preserve"><value>All groups</value></data>
+  <data name="History_GroupsSelected" xml:space="preserve"><value>{0}/{1} groups: {2}</value></data>
+  <data name="History_NoGroup" xml:space="preserve"><value>No group selected</value></data>
+  <data name="History_ColDate" xml:space="preserve"><value>Date</value></data>
+  <data name="History_TodaySuffix" xml:space="preserve"><value>today</value></data>
+  <data name="History_Export" xml:space="preserve"><value>Export log</value></data>
+  <data name="History_ExportTitle" xml:space="preserve"><value>Export the rows shown (current filter) to a CSV file</value></data>
+  <data name="History_ExportDone" xml:space="preserve"><value>Exported {0} rows: {1}</value></data>
+  <data name="History_ExportFailed" xml:space="preserve"><value>Export failed: {0}</value></data>
+  <data name="History_ContinuesNextDay" xml:space="preserve"><value>Continues next day</value></data>
+  <data name="Setting_LineInfoForbiddenHint" xml:space="preserve"><value>Characters , ; " are not allowed (CSV separators); leading/trailing spaces are removed on save</value></data>
+  <data name="History_SubTabResults" xml:space="preserve"><value>History</value></data>
+  <data name="History_SubTabAlarm" xml:space="preserve"><value>Alarm</value></data>
+  <data name="Results_Result" xml:space="preserve"><value>Result OK/NG</value></data>
+  <data name="Results_Mode" xml:space="preserve"><value>Mode SCAN/REV</value></data>
+  <data name="Results_Search" xml:space="preserve"><value>Find code...</value></data>
+  <data name="Results_SearchHint" xml:space="preserve"><value>Type part of the barcode to filter</value></data>
+  <data name="Results_Ok" xml:space="preserve"><value>OK</value></data>
+  <data name="Results_Ng" xml:space="preserve"><value>NG</value></data>
+  <data name="Results_None" xml:space="preserve"><value>No result</value></data>
+  <data name="Results_AllResults" xml:space="preserve"><value>All results</value></data>
+  <data name="Results_AllModes" xml:space="preserve"><value>All modes</value></data>
+  <data name="Results_NoneSelected" xml:space="preserve"><value>None selected</value></data>
+  <data name="Results_Summary" xml:space="preserve"><value>Showing {0} of {1} products — OK {2} · NG {3}</value></data>
+  <data name="Results_Empty" xml:space="preserve"><value>No products in the selected range</value></data>
+  <data name="Results_NoFiles" xml:space="preserve"><value>No result CSV for this day in folder: {0}</value></data>
+  <data name="Results_Folder" xml:space="preserve"><value>CSV folder: {0}</value></data>
+  <data name="Setting_CsvTokenTestTime" xml:space="preserve"><value>Test time HH:mm:ss (TIME column, mandatory)</value></data>
 </root>
